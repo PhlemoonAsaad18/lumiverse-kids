@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LumiVerse Kids - Children's Stories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://yt3.googleusercontent.com/OZO5TOtHoLWB_lbv5mXq-JhKMYmwfHFFfx6AGWduen7MYFwRckqpZIhUFE4lrLLY6Q7apDH06Q=s160-c-k-c0x00ffffff-no-rj">
+    <style>
+        :root {
+            --primary-color: #6a5acd;
+            --secondary-color: #ff9f00;
+            --accent-color: #32cd32;
+            --light-color: #f8f9fa;
+            --dark-color: #333;
+            --text-color: #2c3e50;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 60px;
+            border-radius: 50%;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            background-color: rgba(106, 90, 205, 0.1);
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #5a4bc4;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e68a00;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Main Content */
+        main {
+            min-height: calc(100vh - 180px);
+            padding: 40px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Authentication Modals */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .auth-form {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        .auth-form h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .switch-form a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Profile */
+        .profile-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .profile-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .profile-info p {
+            color: #666;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            border-top: 5px solid var(--accent-color);
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        /* Stories Page */
+        .stories-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .story-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .story-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .story-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .story-description {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+        
+        .story-content {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        
+        .story-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .video-link:hover {
+            background-color: #e68a00;
+            transform: translateY(-2px);
+        }
+        
+        /* AI Support Page */
+        .ai-support {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .ai-icon {
+            font-size: 2rem;
+        }
+        
+        .chat-container {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 20px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background-color: var(--primary-color);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .ai-message {
+            background-color: #e6e6e6;
+            color: var(--dark-color);
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        /* Home Page */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), #8a7fd9);
+            color: white;
+            padding: 80px 0;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin: 0 auto 30px;
+            max-width: 700px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .popular-stories {
+            margin-bottom: 50px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+        
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .story-preview {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .story-preview:hover {
+            transform: translateY(-10px);
+        }
+        
+        .story-preview-content {
+            padding: 20px;
+        }
+        
+        .story-preview h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .story-preview p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .testimonials {
+            margin-bottom: 50px;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 25px;
+            padding: 10px 0 30px;
+            scrollbar-width: thin;
+        }
+        
+        .testimonial-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .testimonial-slider::-webkit-scrollbar-thumb {
+            background-color: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        .testimonial-card {
+            min-width: 300px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .author-info h5 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .age-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .age-badge {
+            background-color: white;
+            border-radius: 50px;
+            padding: 12px 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        /* About Page */
+        .about-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .about-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+        }
+        
+        /* Contact Page */
+        .contact-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .contact-form .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            min-height: 150px;
+            font-family: inherit;
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+        
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        /* Hide page content */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        /* Additional Effects */
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .reading-progress {
+            height: 5px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--secondary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .story-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .feature-card, .story-card, .testimonial-card, .about-section, .contact-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://yt3.googleusercontent.com/OZO5TOtHoLWB_lbv5mXq-JhKMYmwfHFFfx6AGWduen7MYFwRckqpZIhUFE4lrLLY6Q7apDH06Q=s160-c-k-c0x00ffffff-no-rj" alt="LumiVerse Kids Logo">
+                <h1>LumiVerse <span>Kids</span></h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="stories">Stories</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    <li><a href="#" class="nav-link" data-page="support">AI Support</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-controls">
+                <div class="auth-buttons">
+                    <button class="btn btn-primary" id="loginBtn">Login</button>
+                    <button class="btn btn-secondary" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page-content active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Welcome to the Magical World of LumiVerse Kids</h2>
+                    <p>Interactive story platform that stimulates children's imagination and teaches them beautiful values through exciting adventures</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-secondary" id="exploreStoriesBtn" style="font-size: 1.2rem; padding: 15px 30px;">
+                            <i class="fas fa-book-open"></i> Explore Stories Now
+                        </button>
+                        <button class="btn btn-outline" id="watchVideosBtn" style="font-size: 1.2rem; padding: 15px 30px;">
+                            <i class="fab fa-youtube"></i> Watch Videos
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Age Categories -->
+            <div class="age-badges">
+                <div class="age-badge">
+                    <i class="fas fa-baby"></i>
+                    <span>3-5 Years</span>
+                </div>
+                <div class="age-badge">
+                    <i class="fas fa-child"></i>
+                    <span>6-8 Years</span>
+                </div>
+                <div class="age-badge">
+                    <i class="fas fa-user"></i>
+                    <span>9-12 Years</span>
+                </div>
+            </div>
+            
+            <!-- Features -->
+            <h2 class="section-title">Our Platform Features</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Interactive Educational Stories</h3>
+                    <p>A variety of stories specially designed to develop children's skills and promote positive values and good behaviors</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Smart Assistant for Children</h3>
+                    <p>A smart assistant that answers children's questions in a simple way, and suggests stories that suit their ages and interests</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Attractive Illustrated Stories</h3>
+                    <p>High-quality videos that bring stories to life with sound and visual effects that attract children's attention</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Educational Progress Tracking</h3>
+                    <p>Detailed reports that allow parents to monitor their children's progress in reading, comprehension, and language skills development</p>
+                </div>
+            </div>
+            
+            <!-- Popular Stories -->
+            <div class="popular-stories">
+                <div class="section-header">
+                    <h2 class="section-title">Most Popular Stories</h2>
+                    <a href="#" class="btn btn-outline nav-link" data-page="stories">View All</a>
+                </div>
+                
+                <div class="stories-grid">
+                    <div class="story-preview">
+                        <div class="story-preview-content">
+                            <h4>The Rabbit and the Turtle</h4>
+                            <p>A story that teaches children the importance of perseverance and not underestimating others. An exciting race between the arrogant rabbit and the hardworking turtle.</p>
+                            <div class="reading-progress">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                            <div class="story-meta">
+                                <span><i class="far fa-clock"></i> 5 min</span>
+                                <span><i class="fas fa-child"></i> 5-8 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="story-preview">
+                        <div class="story-preview-content">
+                            <h4>The Lion and the Mouse</h4>
+                            <p>A story that shows that a person's size does not determine their worth, and that kindness and favors return to those who do them.</p>
+                            <div class="reading-progress">
+                                <div class="progress-bar" style="width: 70%"></div>
+                            </div>
+                            <div class="story-meta">
+                                <span><i class="far fa-clock"></i> 4 min</span>
+                                <span><i class="fas fa-child"></i> 4-7 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="story-preview">
+                        <div class="story-preview-content">
+                            <h4>The Ugly Duckling</h4>
+                            <p>A story about a little duck who feels different, teaching children the importance of self-acceptance and appreciating differences.</p>
+                            <div class="reading-progress">
+                                <div class="progress-bar" style="width: 90%"></div>
+                            </div>
+                            <div class="story-meta">
+                                <span><i class="far fa-clock"></i> 7 min</span>
+                                <span><i class="fas fa-child"></i> 6-9 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Parent Testimonials -->
+            <div class="testimonials">
+                <h2 class="section-title">Parents' Testimonials</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "My son used to hate reading, but after using LumiVerse Kids, he spends hours reading stories and watching videos. Thank you!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">S</div>
+                            <div class="author-info">
+                                <h5>Sarah Mohamed</h5>
+                                <p>Mother of a 6-year-old child</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "The stories are beautiful and useful, and the AI helps my daughter understand difficult words. The app is easy to use and completely safe for children."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">K</div>
+                            <div class="author-info">
+                                <h5>Khalid Ahmed</h5>
+                                <p>Father of an 8-year-old girl</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "I love the educational tracking feature, where I can know what my children are reading and how they are progressing. The diverse stories suit all ages."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">M</div>
+                            <div class="author-info">
+                                <h5>Mona Abdullah</h5>
+                                <p>Mother of three children</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mini Profile Preview -->
+            <div class="profile-section" id="profilePreview" style="display: none;">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Guest</h2>
+                        <p id="profileEmail">You are not logged in yet</p>
+                        <a href="#" class="btn btn-outline nav-link" data-page="profile">Go to Full Profile</a>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <h3 id="storiesRead">0</h3>
+                        <p>Stories Read</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 id="favoriteStories">0</h3>
+                        <p>Favorite Stories</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 id="readingTime">0</h3>
+                        <p>Reading Minutes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Stories Page -->
+        <section id="stories" class="page-content">
+            <div class="stories-header">
+                <h2 class="section-title">All Stories</h2>
+                <div class="filter-options">
+                    <button class="filter-btn active" data-age="all">All</button>
+                    <button class="filter-btn" data-age="3-5">3-5 Years</button>
+                    <button class="filter-btn" data-age="6-8">6-8 Years</button>
+                    <button class="filter-btn" data-age="9-12">9-12 Years</button>
+                </div>
+            </div>
+            
+            <div id="storiesContainer">
+                <!-- Stories will be added dynamically -->
+            </div>
+        </section>
+        
+        <!-- About Page -->
+        <section id="about" class="page-content">
+            <div class="about-section">
+                <h2>About Us</h2>
+                <p>Welcome to <strong>LumiVerse Kids</strong>, our dedicated platform for the magical world of children's stories. We are a team of passionate teachers, writers, and developers who believe in the power of stories to shape a child's mind and heart.</p>
+                
+                <p>Our platform was founded in 2022 with the aim of providing enjoyable and safe educational story content for children aged 3 to 12. We strive to provide stories that promote positive values, develop imagination, and stimulate children's love for reading.</p>
+                
+                <h3 style="color: var(--secondary-color); margin-top: 25px;">Our Vision</h3>
+                <p>To be the leading platform in providing interactive educational story content for children in English, through which we contribute to building a reading, creative, and conscious generation.</p>
+                
+                <h3 style="color: var(--secondary-color); margin-top: 25px;">Our Mission</h3>
+                <p>Enriching children's world with purposeful and distinctive story content, using modern technologies and interactive experiences that make reading a real pleasure.</p>
+                
+                <h3 style="color: var(--secondary-color); margin-top: 25px;">Our Team</h3>
+                <div class="team">
+                    <div class="team-member">
+                        <div class="profile-avatar" style="width: 80px; height: 80px; margin: 0 auto 15px; background-color: var(--secondary-color);">
+                            <i class="fas fa-user-edit"></i>
+                        </div>
+                        <h4>Sarah Ahmed</h4>
+                        <p>Children's Story Writer</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="profile-avatar" style="width: 80px; height: 80px; margin: 0 auto 15px; background-color: var(--primary-color);">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h4>Mohamed Khalid</h4>
+                        <p>Educational Consultant</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="profile-avatar" style="width: 80px; height: 80px; margin: 0 auto 15px; background-color: var(--accent-color);">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>Layla Mustafa</h4>
+                        <p>Frontend Developer</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="profile-avatar" style="width: 80px; height: 80px; margin: 0 auto 15px; background-color: #ff6b6b;">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h4>Youssef Omar</h4>
+                        <p>Graphic Designer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Page -->
+        <section id="contact" class="page-content">
+            <div class="contact-section">
+                <h2>Contact Us</h2>
+                <p>We are here to answer your inquiries and receive your suggestions. Don't hesitate to contact us!</p>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Message subject">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Write your message here..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">Send Message</button>
+                </form>
+                
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@lumiversekids.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+966 12 345 6789</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Riyadh, Saudi Arabia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- AI Support Page -->
+        <section id="support" class="page-content">
+            <div class="ai-support">
+                <div class="ai-header">
+                    <i class="fas fa-robot ai-icon"></i>
+                    <h2>LumiVerse Smart Assistant</h2>
+                </div>
+                
+                <p>Hello! I'm LumiVerse's smart assistant, ready to answer your questions and help you find suitable stories. You can ask me about:</p>
+                <ul style="margin: 15px 0 20px 20px; line-height: 1.8;">
+                    <li>Suggesting stories suitable for your child's age</li>
+                    <li>Explaining vocabulary or concepts in stories</li>
+                    <li>Answering children's questions about stories</li>
+                    <li>Recommendations for stories that promote specific values</li>
+                </ul>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <p>Hello! I'm LumiVerse's smart assistant. How can I help you today? Are you looking for a specific story?</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Type your question here...">
+                        <button class="btn btn-primary" id="sendMessage">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-section">
+                <h2>How AI Support Works?</h2>
+                <p>We use advanced artificial intelligence technologies to analyze your questions and provide useful answers suitable for children. Our system is trained on:</p>
+                
+                <div class="features" style="margin-top: 20px;">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Understanding Story Content</h3>
+                        <p>Analyzing all stories in our library to answer questions related to them</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h3>Personalized Suggestions</h3>
+                        <p>Suggesting stories that suit the child's age and interests based on your conversation</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Safe Filtering</h3>
+                        <p>Ensuring all answers are suitable for children and completely safe</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Profile Page -->
+        <section id="profile" class="page-content">
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="fullProfileName">Guest</h2>
+                        <p id="fullProfileEmail">You are not logged in yet</p>
+                        <p id="memberSince" style="color: #666; font-size: 0.9rem;">Joined: Not available</p>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <h3 id="fullStoriesRead">0</h3>
+                        <p>Stories Read</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 id="fullFavoriteStories">0</h3>
+                        <p>Favorite Stories</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 id="fullReadingTime">0</h3>
+                        <p>Reading Minutes</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 id="achievements">2</h3>
+                        <p>Achievements</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Favorite Stories</h3>
+                    <div id="favoriteStoriesList" style="background-color: #f8f9fa; padding: 20px; border-radius: var(--border-radius);">
+                        <p style="color: #666;">You haven't added any stories to favorites yet. Log in to save your favorite stories.</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Reading History</h3>
+                    <div id="readingHistory" style="background-color: #f8f9fa; padding: 20px; border-radius: var(--border-radius);">
+                        <p style="color: #666;">No reading history yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LumiVerse Kids</h3>
+                    <p>Interactive children's story platform that takes your children on magical journeys full of adventures and learning.</p>
+                    <div class="social-links">
+                        <a href="https://www.youtube.com/channel/UCypL_S31LsPATYySsrSR3Ig" target="_blank" title="YouTube Channel">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://tiktok.com/@lumi8ki?is_from_webapp=1&sender_device=pc" target="_blank" title="TikTok Channel">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#" class="nav-link" data-page="home" style="color: white;">Home</a></p>
+                    <p><a href="#" class="nav-link" data-page="stories" style="color: white;">Stories</a></p>
+                    <p><a href="#" class="nav-link" data-page="about" style="color: white;">About Us</a></p>
+                    <p><a href="#" class="nav-link" data-page="contact" style="color: white;">Contact Us</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <p><a href="#" class="nav-link" data-page="support" style="color: white;">AI Support</a></p>
+                    <p><a href="#" id="footer-profile-link" style="color: white;">Profile</a></p>
+                    <p><a href="#" style="color: white;">FAQ</a></p>
+                    <p><a href="#" style="color: white;">Privacy Policy</a></p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 LumiVerse Kids. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="auth-modal">
+        <div class="auth-form">
+            <button class="close-btn" id="closeLogin">&times;</button>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                
+                <div class="switch-form">
+                    <p>Don't have an account? <a href="#" id="switchToSignup">Create a new account</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="auth-modal">
+        <div class="auth-form">
+            <button class="close-btn" id="closeSignup">&times;</button>
+            <h2>Create New Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required placeholder="Enter your password">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" required placeholder="Re-enter your password">
+                </div>
+                
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">Create Account</button>
+                
+                <div class="switch-form">
+                    <p>Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Stories Data
+        const stories = [
+            {
+                id: 1,
+                title: "My Useless Drawing Changed Everything!",
+                description: "Adam thought his New Year drawing was worthless until it was chosen as the most hopeful.",
+                content: `When Adam finished his New Year's drawing, he finally felt proud of something. But when Mr. Kareem glanced at it with disappointment, Adam's excitement shattered instantly. Adam folded his paper and hid it in his backpack, believing his effort meant nothing. The school filled with bright New Year posters, and Adam walked past them, feeling invisible. 
+            But on New Year's Eve, a crowd gathered around the main board, staring at Adam's drawing. His drawing was framed in the center, glowing under the lights like it belonged there. Mr. Kareem announced that Adam's drawing captured hope better than any other. And Adam realized the world sometimes sees value in you long after you've stopped seeing it in yourself.`,
+                readingTime: 1,
+                ageRange: "8-12 Years",
+                category: "School Life",
+                videoLink: "https://youtube.com/shorts/jW7M7oUpxvs?si=phgFledrzp8xd7Rw"
+            },
+            {
+                id: 2,
+                title: "He Laughed At My Cheap Gift But It Saved His Life!",
+                description: "Leo mocked Ethan’s keychain, but its whistle saved him on the school trip.",
+                content: `When Ethan gave Leo a tiny plastic keychain for his birthday, he offered it with quiet hope. Leo smirked and lifted it in front of everyone, making the class laugh at how cheap it looked. Ethan walked away pretending it didn't hurt, though his eyes told another story. 
+            Days later, during the school trip, Leo slipped down a steep hill in panic. He reached for his phone, but it was gone. The only thing left was Ethan's keychain, still clipped to his backpack. Leo discovered the tiny whistle built into it and blew with all his strength. The sharp whistle echoes led the teachers straight to him before nightfall. Leo was rescued just in time, and he knew exactly who had saved him. He never laughed at Ethan again. The gift he mocked became the one that saved his life.`,
+                readingTime: 1,
+                ageRange: "7-10 Years",
+                category: "Friendship & Kindness",
+                videoLink: "https://youtube.com/shorts/yLsb5hz1T94?si=z_4lId6_xZg3ELO7"
+            },
+            {
+                id: 3,
+                title: "She Mocked My Broken Shoes Until the Rain Started!",
+                description: "Omar’s kindness shines as Lena mocks him, then he helps her in the rain, teaching true value.",
+                content: `When Omar walked into school that morning, the kids stared at his worn out shoes, but only Lena laughed loud enough to hurt him. Her shiny sneakers sparkled as she mocked him while Omar lowered his head and kept walking, pretending the pain didn't reach him. Suddenly, heavy rain flooded the schoolyard and Lena slipped on the wet ground, her perfect sneakers soaked and useless. 
+            Everyone ran for shelter. Everyone except Omar, who walked toward her with calm eyes and held out his old umbrella. She realized in that moment that kindness means far more than anything you can wear.`,
+                readingTime: 1,
+                ageRange: "7-10 Years",
+                category: "Kindness & Empathy",
+                videoLink: "https://youtube.com/shorts/CvIlazGkpvU?si=CFFBi06_Pl4AOT5H"
+            },
+            {
+                id: 4,
+                title: "Dad Didn’t Care Until My Drawing Won!",
+                description: "Lena’s drawing was ignored by her dad until school displayed it, making him see its beauty.",
+                content: `Lena rushed to show her father the drawing she worked on all night, but her dad barely looked at her, lost in his stress and bills. The next day, Ms. Rana discovered the drawing and was stunned by its beauty. By noon, the drawing was displayed in the center of the school hallway. 
+            When our father arrived and saw it, he froze, realizing what he had overlooked. He hugged her tightly, understanding the miracle he had almost missed. Sometimes we're so busy surviving life, we forget to see the miracles growing right in front of us.`,
+                readingTime: 1,
+                ageRange: "7-10 Years",
+                category: "Inspirational Story",
+                videoLink: "https://youtube.com/shorts/qlBdSA0zgSM?si=XkrIJXiloEd3dx3B"
+            },
+            {
+                id: 5,
+                title: "Nine Lives for Love.",
+                description: "Echo the cat used all her nine lives to save a family on a stormy night.",
+                content: `caption. They said, "Cats have nine lives, but she used everyone for love on a stormy night. A family's car skids off the road. Metal twists, lights shatter, silence." Out of the darkness, Echo, their beloved cat, appears, her fur glowing faintly under the rain. She darts toward the wreck, meowing desperately, guiding rescuers down the foggy road. Each time they lose sight of her, she reappears on a hill by the ditch, at the flashing lights, always leading them closer. 
+            Finally, the rescuers find the car, the family alive, clinging to hope. But Ekko is nowhere to be found. Only her small collar lies in the mud, glowing softly. Caption, "Nine lives, all for one family. Love never dies.`,
+                readingTime: 1,
+                ageRange: "9 Years",
+                category: "Adventure",
+                videoLink: "https://youtube.com/shorts/T77GimZfBFk?si=-SoU-2Idndb2Fajc"
+            }
+        ];
+
+        // AI Responses
+        const aiResponses = [
+            "Hello! I can suggest the story 'The Rabbit and the Turtle' for children aged 5-8 years. It's a great story about the importance of perseverance.",
+            "The story 'The Lion and the Mouse' is suitable for children aged 4-7 years. This story teaches children that a person's size doesn't determine their value.",
+            "To teach children about self-acceptance, I recommend the story 'The Ugly Duckling' suitable for children aged 6-9 years.",
+            "You can find all our stories on the 'Stories' page. Each story contains a full description and a link to watch it on YouTube.",
+            "Hello! How can I help you today? Are you looking for a story that teaches a specific value?"
+        ];
+
+        // User Data
+        let currentUser = null;
+        let isLoggedIn = false;
+        let favoriteStories = [];
+
+        // DOM Elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const closeLogin = document.getElementById('closeLogin');
+        const closeSignup = document.getElementById('closeSignup');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const profileLink = document.getElementById('footer-profile-link');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+        const chatMessages = document.getElementById('chatMessages');
+        const profilePreview = document.getElementById('profilePreview');
+        const exploreStoriesBtn = document.getElementById('exploreStoriesBtn');
+        const watchVideosBtn = document.getElementById('watchVideosBtn');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const storiesContainer = document.getElementById('storiesContainer');
+
+        // Update UI based on authentication status
+        function updateUIForAuth() {
+            const authButtons = document.querySelector('.auth-buttons');
+            if (isLoggedIn && currentUser) {
+                authButtons.innerHTML = `
+                    <button class="btn btn-primary" id="profileBtn">
+                        <i class="fas fa-user"></i> ${currentUser.name.split(' ')[0]}
+                    </button>
+                    <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+                `;
+                
+                document.getElementById('profileBtn').addEventListener('click', () => {
+                    showPage('profile');
+                });
+                
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+                
+                // Update profile information
+                document.getElementById('profileName').textContent = currentUser.name;
+                document.getElementById('profileEmail').textContent = currentUser.email;
+                document.getElementById('fullProfileName').textContent = currentUser.name;
+                document.getElementById('fullProfileEmail').textContent = currentUser.email;
+                document.getElementById('memberSince').textContent = `Joined: ${currentUser.joinDate}`;
+                
+                // Show profile preview on home page
+                profilePreview.style.display = 'block';
+                
+                // Update statistics
+                updateProfileStats();
+                
+                // Update favorite stories
+                updateFavoriteStories();
+            } else {
+                authButtons.innerHTML = `
+                    <button class="btn btn-primary" id="loginBtn">Login</button>
+                    <button class="btn btn-secondary" id="signupBtn">Sign Up</button>
+                `;
+                
+                // Reattach events
+                document.getElementById('loginBtn').addEventListener('click', () => {
+                    loginModal.style.display = 'flex';
+                });
+                
+                document.getElementById('signupBtn').addEventListener('click', () => {
+                    signupModal.style.display = 'flex';
+                });
+                
+                // Hide profile preview
+                profilePreview.style.display = 'none';
+                
+                // Hide favorite stories
+                document.getElementById('favoriteStoriesList').innerHTML = `
+                    <p style="color: #666;">You haven't added any stories to favorites yet. Log in to save your favorite stories.</p>
+                `;
+            }
+        }
+
+        // Update profile statistics
+        function updateProfileStats() {
+            if (!isLoggedIn) return;
+            
+            // Generate random numbers for statistics
+            const storiesRead = Math.floor(Math.random() * 20) + 5;
+            const favoriteStoriesCount = favoriteStories.length;
+            const readingTime = storiesRead * 5;
+            
+            document.getElementById('storiesRead').textContent = storiesRead;
+            document.getElementById('favoriteStories').textContent = favoriteStoriesCount;
+            document.getElementById('readingTime').textContent = readingTime;
+            
+            document.getElementById('fullStoriesRead').textContent = storiesRead;
+            document.getElementById('fullFavoriteStories').textContent = favoriteStoriesCount;
+            document.getElementById('fullReadingTime').textContent = readingTime;
+        }
+
+        // Update favorite stories
+        function updateFavoriteStories() {
+            const favoritesList = document.getElementById('favoriteStoriesList');
+            
+            if (favoriteStories.length === 0) {
+                favoritesList.innerHTML = `
+                    <p style="color: #666;">You haven't added any stories to favorites yet.</p>
+                `;
+                return;
+            }
+            
+            let html = '<div class="stories-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;">';
+            
+            favoriteStories.forEach(storyId => {
+                const story = stories.find(s => s.id === storyId);
+                if (story) {
+                    html += `
+                        <div class="story-preview">
+                            <div class="story-preview-content">
+                                <h4>${story.title}</h4>
+                                <p>${story.description.substring(0, 100)}...</p>
+                                <div class="story-meta">
+                                    <span><i class="far fa-clock"></i> ${story.readingTime} min</span>
+                                    <span><i class="fas fa-child"></i> ${story.ageRange}</span>
+                                </div>
+                                <button class="btn btn-outline" onclick="removeFromFavorites(${story.id})" style="margin-top: 10px; width: 100%;">
+                                    <i class="fas fa-heart-broken"></i> Remove from Favorites
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            html += '</div>';
+            favoritesList.innerHTML = html;
+        }
+
+        // Add story to favorites
+        window.addToFavorites = function(storyId) {
+            if (!isLoggedIn) {
+                alert('You must be logged in to add a story to favorites');
+                loginModal.style.display = 'flex';
+                return;
+            }
+            
+            if (!favoriteStories.includes(storyId)) {
+                favoriteStories.push(storyId);
+                updateProfileStats();
+                updateFavoriteStories();
+                
+                // Update story button
+                const favoriteBtn = document.querySelector(`.favorite-btn[data-story="${storyId}"]`);
+                if (favoriteBtn) {
+                    favoriteBtn.innerHTML = `<i class="fas fa-heart"></i> Favorited`;
+                    favoriteBtn.classList.add('active');
+                }
+                
+                alert('Story added to favorites');
+            }
+        };
+
+        // Remove story from favorites
+        window.removeFromFavorites = function(storyId) {
+            const index = favoriteStories.indexOf(storyId);
+            if (index > -1) {
+                favoriteStories.splice(index, 1);
+                updateProfileStats();
+                updateFavoriteStories();
+                
+                // Update story button
+                const favoriteBtn = document.querySelector(`.favorite-btn[data-story="${storyId}"]`);
+                if (favoriteBtn) {
+                    favoriteBtn.innerHTML = `<i class="far fa-heart"></i> Add to Favorites`;
+                    favoriteBtn.classList.remove('active');
+                }
+                
+                alert('Story removed from favorites');
+            }
+        };
+
+        // Logout
+        function logout() {
+            isLoggedIn = false;
+            currentUser = null;
+            favoriteStories = [];
+            updateUIForAuth();
+            showPage('home');
+            alert('Logged out successfully');
+        }
+
+        // Show specific page
+        function showPage(pageId) {
+            // Hide all pages
+            pageContents.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active class from all navigation links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show requested page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Activate appropriate navigation link
+            const navLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+            if (navLink) {
+                navLink.classList.add('active');
+            }
+            
+            // If profile page, make sure user is logged in first
+            if (pageId === 'profile' && !isLoggedIn) {
+                alert('You must be logged in to view the profile');
+                loginModal.style.display = 'flex';
+                showPage('home');
+            }
+            
+            // If stories page, display them
+            if (pageId === 'stories') {
+                displayStories();
+            }
+        }
+
+        // Display stories
+        function displayStories(filterAge = 'all') {
+            if (!storiesContainer) return;
+            
+            let html = '';
+            
+            stories.forEach(story => {
+                // Check age range if there's a filter
+                if (filterAge !== 'all') {
+                    const ageRange = story.ageRange;
+                    if (filterAge === '3-5' && !ageRange.includes('3-5')) return;
+                    if (filterAge === '6-8' && !ageRange.includes('6-8')) return;
+                    if (filterAge === '9-12' && !ageRange.includes('9-12')) return;
+                }
+                
+                const isFavorite = favoriteStories.includes(story.id);
+                
+                html += `
+                    <div class="story-card">
+                        <h3>${story.title}</h3>
+                        <div class="story-meta">
+                            <span><i class="far fa-clock"></i> ${story.readingTime} min</span>
+                            <span><i class="fas fa-child"></i> ${story.ageRange}</span>
+                            <span><i class="fas fa-tag"></i> ${story.category}</span>
+                        </div>
+                        <div class="story-description">
+                            <p>${story.description}</p>
+                        </div>
+                        <div class="story-content">
+                            <p>${story.content}</p>
+                        </div>
+                        <div class="story-actions">
+                            <a href="${story.videoLink}" target="_blank" class="video-link">
+                                <i class="fab fa-youtube"></i> Watch on YouTube
+                            </a>
+                            <button class="btn btn-outline favorite-btn ${isFavorite ? 'active' : ''}" data-story="${story.id}" onclick="${isFavorite ? 'removeFromFavorites' : 'addToFavorites'}(${story.id})">
+                                <i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i> ${isFavorite ? 'Favorited' : 'Add to Favorites'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            storiesContainer.innerHTML = html;
+        }
+
+        // Send AI message
+        function sendAIMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'message user-message';
+            userMessageDiv.innerHTML = `<p>${message}</p>`;
+            chatMessages.appendChild(userMessageDiv);
+            
+            // Clear input field
+            chatInput.value = '';
+            
+            // Simulate processing time
+            setTimeout(() => {
+                // Choose random response from available responses
+                const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+                
+                const aiMessageDiv = document.createElement('div');
+                aiMessageDiv.className = 'message ai-message';
+                aiMessageDiv.innerHTML = `<p>${randomResponse}</p>`;
+                chatMessages.appendChild(aiMessageDiv);
+                
+                // Scroll to latest message
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+
+        // Initialize page
+        function initPage() {
+            // Update UI
+            updateUIForAuth();
+            
+            // Display stories
+            displayStories();
+            
+            // Add some initial messages for AI support
+            setTimeout(() => {
+                const welcomeMessage = document.createElement('div');
+                welcomeMessage.className = 'message ai-message';
+                welcomeMessage.innerHTML = `<p>You can ask me about stories suitable for your child's age, or request explanations for specific concepts in the stories!</p>`;
+                chatMessages.appendChild(welcomeMessage);
+            }, 500);
+        }
+
+        // Navigation events
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        // Button events
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        signupBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+        });
+
+        closeLogin.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+
+        closeSignup.addEventListener('click', () => {
+            signupModal.style.display = 'none';
+        });
+
+        switchToSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+        });
+
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        // Profile link
+        profileLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (isLoggedIn) {
+                showPage('profile');
+            } else {
+                alert('You must be logged in to view the profile');
+                loginModal.style.display = 'flex';
+            }
+        });
+
+        // Explore Stories button
+        exploreStoriesBtn.addEventListener('click', () => {
+            showPage('stories');
+        });
+
+        // Watch Videos button
+        watchVideosBtn.addEventListener('click', () => {
+            window.open('https://www.youtube.com/channel/UCypL_S31LsPATYySsrSR3Ig', '_blank');
+        });
+
+        // Filter stories by age
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active from all buttons
+                filterButtons.forEach(b => b.classList.remove('active'));
+                
+                // Add active to selected button
+                btn.classList.add('active');
+                
+                // Filter stories
+                const ageFilter = btn.getAttribute('data-age');
+                displayStories(ageFilter);
+            });
+        });
+
+        // Send AI message
+        sendMessage.addEventListener('click', sendAIMessage);
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendAIMessage();
+            }
+        });
+
+        // Handle login
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login process
+            if (email && password) {
+                // In a real app, here we would verify user data with server
+                currentUser = {
+                    name: "Mohamed Ahmed",
+                    email: email,
+                    joinDate: "Jan 1, 2023"
+                };
+                
+                isLoggedIn = true;
+                loginModal.style.display = 'none';
+                updateUIForAuth();
+                alert('Logged in successfully!');
+                showPage('home');
+                
+                // Clear form fields
+                loginForm.reset();
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+
+        // Handle account creation
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (name && email && password) {
+                // In a real app, here we would send data to server
+                currentUser = {
+                    name: name,
+                    email: email,
+                    joinDate: new Date().toLocaleDateString('en-US')
+                };
+                
+                isLoggedIn = true;
+                signupModal.style.display = 'none';
+                updateUIForAuth();
+                alert('Account created successfully!');
+                showPage('home');
+                
+                // Clear form fields
+                signupForm.reset();
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === signupModal) {
+                signupModal.style.display = 'none';
+            }
+        });
+
+        // Handle contact form submission
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! We will respond to your message as soon as possible.');
+            e.target.reset();
+        });
+
+        // Initialize page on load
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
